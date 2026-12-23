@@ -3,11 +3,13 @@ import type { Observation } from './types';
 import { fetchItems } from './api';
 import ObservationForm from './components/ObservationForm';
 import ObservationList from './components/ObservationList';
+import SearchBar from './components/SearchBar';
 
 export default function App() {
   const [items, setItems] = useState<Observation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -42,10 +44,17 @@ export default function App() {
     };
   }, []);
 
-  // Запись добавляется из ответа сервера, без перезагрузки страницы
+  // Запись добавляется из ответа сервера, без перезагрузки страницы; поиск не сбрасывается
   const handleCreated = (observation: Observation) => {
     setItems((prev) => [...prev, observation]);
   };
+
+  // Фильтрация только на клиенте по уже загруженному списку, без запросов к серверу
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredItems =
+    normalizedQuery === ''
+      ? items
+      : items.filter((item) => item.station.toLowerCase().includes(normalizedQuery));
 
   return (
     <main>
@@ -56,7 +65,19 @@ export default function App() {
           {error}
         </p>
       )}
-      {loading ? <p className="loading">Загрузка…</p> : <ObservationList items={items} />}
+      {loading ? (
+        <p className="loading">Загрузка…</p>
+      ) : (
+        <>
+          <SearchBar value={query} onChange={setQuery} shown={filteredItems.length} total={items.length} />
+          <ObservationList
+            items={filteredItems}
+            emptyMessage={
+              normalizedQuery !== '' ? `По запросу «${query.trim()}» ничего не найдено.` : undefined
+            }
+          />
+        </>
+      )}
     </main>
   );
 }

@@ -2,11 +2,12 @@ import type { Observation } from '../types';
 
 interface ObservationListProps {
   items: Observation[];
+  emptyMessage?: string;
 }
 
-export default function ObservationList({ items }: ObservationListProps) {
+export default function ObservationList({ items, emptyMessage }: ObservationListProps) {
   if (items.length === 0) {
-    return <p className="empty">Записей пока нет — добавьте первое наблюдение.</p>;
+    return <p className="empty">{emptyMessage ?? 'Записей пока нет — добавьте первое наблюдение.'}</p>;
   }
 
   return (

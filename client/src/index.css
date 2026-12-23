@@ -74,6 +74,34 @@ h1 {
   margin: 0;
 }
 
+/* Панель поиска */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.search-bar label {
+  font-size: 0.85rem;
+  color: #52606d;
+}
+
+.search-bar input {
+  flex: 1 1 220px;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1px solid #bcccdc;
+  border-radius: 6px;
+}
+
+.search-counter {
+  color: #52606d;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Сообщения об ошибках и состояниях */
 .error {
   color: #b91c1c;
