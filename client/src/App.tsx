@@ -47,6 +47,7 @@ export default function App() {
   // Запись добавляется из ответа сервера, без перезагрузки страницы; поиск не сбрасывается
   const handleCreated = (observation: Observation) => {
     setItems((prev) => [...prev, observation]);
+    setQuery('');
   };
 
   // Фильтрация только на клиенте по уже загруженному списку, без запросов к серверу
